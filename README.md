@@ -39,6 +39,14 @@ node .agents/skills/research-swarm/examples/demo.cjs
 
 [更多例子](references/usage.md) · [协作规则](SKILL.md) · [任务分配](references/tasks.md) · [群聊与隐私](references/chat.md)
 
+## 可选的研发总控
+
+想先判断方向值不值得投入，可以把仓库里的 [research-director](research-director/SKILL.md) 文件夹复制到项目的 `.agents/skills/research-director/`，与 `research-swarm` 并列。在新会话中试试这个例子。
+
+> $research-director 担任研发总控。接口变慢了，我想加缓存。帮我判断这个方向，再用 Swarm 只读查日志，最多 3 轮。
+
+总控可以列出方案。选定后，它会结合你已经说过的话，追问最影响决定的问题。只选字母不加分。理解达到 60/100 就停止追问，直接执行你已授权的任务。
+
 <details>
 <summary>Quick start in English</summary>
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Director · 研发总控"
+  short_description: "在指定的主对话里质疑研发方向、围绕原题单向考试评分、协调专业对话并复查决策"
+  default_prompt: "使用 $research-director，让本对话担任研发总控，接续项目档案，先和我讨论最值得质疑的方向。"
