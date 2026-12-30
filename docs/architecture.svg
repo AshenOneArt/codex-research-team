@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 412" width="840" height="412" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">从一个问题到三种工作方式</title>
+  <desc id="desc">你决定目标和边界。可选的研发总控帮你质疑方向，按任务选择临时 Agent、长期专业对话或经你明确要求的 Swarm。你也可以直接使用 Swarm。</desc>
+  <style>
+    text{font:17px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#263e46}
+    .head{font-size:21px;font-weight:700}.small{font-size:16px}.green{fill:#09644c}.muted{fill:#516573}
+    .line{fill:none;stroke:#81949c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .icon{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="840" height="412" rx="18" fill="#f3f7f8"/>
+  <g class="line">
+    <path d="M335 95V127m-6-7 6 7 6-7M335 214v25H148q-6 0-6 6v20m-6-7 6 7 6-7M335 239H692q6 0 6 6v20m-6-7 6 7 6-7M420 239v26m-6-7 6 7 6-7"/>
+    <path d="M650 58h112q8 0 8 8v198" stroke="#128767" stroke-dasharray="5 6"/>
+    <path d="M764 258l6 7 6-7" stroke="#128767"/>
+  </g>
+  <rect x="20" y="20" width="630" height="75" rx="14" fill="#193b39"/>
+  <g class="icon" stroke="#93f1ca"><circle cx="58" cy="50" r="8"/><path d="M43 72v-2q0-9 15-9t15 9v2"/></g>
+  <text x="94" y="65" class="head" style="fill:white">你</text>
+  <text x="154" y="65" style="fill:#e2f7ef;font-size:18px">确定目标、权限和预算，决定是否改变方向</text>
+  <rect x="20" y="130" width="630" height="84" rx="14" fill="#e1f4ec" stroke="#9bcfbd"/>
+  <g class="icon" stroke="#0a7657"><circle cx="58" cy="172" r="17"/><path d="M66 164l-4 12-12 4 4-12z"/></g>
+  <text x="94" y="166" class="head green">研发总控</text>
+  <text x="94" y="191" class="small green">可选</text>
+  <text x="225" y="165">质疑假设，比较路线，决定把任务交给谁</text>
+  <text x="225" y="191" class="muted">收回结果和反证，提醒你何时需要重新选择</text>
+  <rect x="662" y="137" width="164" height="64" rx="12" fill="#f3f7f8"/>
+  <g text-anchor="middle">
+    <text x="745" y="163" class="small green">目标已明确？</text>
+    <text x="745" y="188" class="green" style="font-weight:700">直接开 Swarm</text>
+  </g>
+  <rect x="20" y="270" width="244" height="122" rx="13" fill="white" stroke="#cfdbdf"/>
+  <rect x="282" y="270" width="276" height="122" rx="13" fill="white" stroke="#cfdbdf"/>
+  <rect x="576" y="270" width="244" height="122" rx="13" fill="white" stroke="#83c6ae"/>
+  <g class="icon" stroke="#406b95">
+    <path d="M42 290h21v24H42zM47 299l4 4 7-8M48 309h9"/>
+    <path d="M304 291h24v17h-14l-7 6v-6h-3zM310 298h12M310 302h8"/>
+  </g>
+  <g class="icon" stroke="#097b59">
+    <path d="M608 297l-8 12h16z"/><circle cx="608" cy="294" r="4" fill="white"/><circle cx="599" cy="310" r="4" fill="white"/><circle cx="617" cy="310" r="4" fill="white"/>
+  </g>
+  <text x="77" y="310" class="head">临时 Agent</text>
+  <text x="342" y="310" class="head">长期专业对话</text>
+  <text x="633" y="310" class="head green">Swarm</text>
+  <text x="40" y="345">做完一件事，交回凭据</text>
+  <text x="40" y="372" class="muted small">例如核对发布文件和版本</text>
+  <text x="303" y="345">保留专业细节，持续迭代</text>
+  <text x="303" y="372" class="muted small">例如跟进一个求解器的开发</text>
+  <text x="596" y="345">多人查证、实现和互审</text>
+  <text x="596" y="372" class="green small">由你明确要求后启动</text>
+</svg>

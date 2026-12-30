@@ -1,17 +1,101 @@
 # Research Swarm
 
-让多个 Codex Agent 分头查证、互相质疑。你可以在群聊里看到谁发现了什么，以及团队为什么改变方向。
+**你定目标，研发总控帮你质疑方向，Swarm 用证据决定下一步。**
 
-![示例流程。两名成员分别检查计时和重试，主理人每轮核对证据，决定继续查还是汇报结论。](docs/workflow.svg)
+这是两套可以配合使用的 Codex 技能。**Research Director** 帮你判断一个方向值不值得投入。**Research Swarm** 让多个 Agent 分头查证、互相质疑，在你授权后实现并复核方案。
 
-如果你已经定好方案，团队可以直接分工实现，再由没参与编写的人审核。
+比如，用户多等了 300 毫秒，你想加缓存。如果时间都花在排队上，查询再快，用户也感受不到。团队能不能在动手之前发现这一点？
+
+[安装与试用](#安装与试用) · [谁负责什么](#谁负责什么) · [Swarm 如何工作](#swarm-如何工作) · [看分工示例](#一次排查如何改变方向) · [群聊与任务池](#群聊与任务池)
+
+## 谁负责什么
+
+![你决定目标和权限，可经研发总控选择临时 Agent、长期专业对话或 Swarm，也可直接启动 Swarm。](docs/architecture.svg)
+
+**只想让团队解决一个明确的问题？** 直接用 [Research Swarm](SKILL.md)。已有方案就按授权分工实现，尚有疑问就先找证据。可以只读调查，也可以做工程交付。
+
+**担心大家沿着错误方向越挖越深？** 让一个主对话担任 [Research Director · 研发总控](research-director/SKILL.md)。它保留目标、约束、关键反证和待决事项。命令、重试、调试细节留在执行端。
+
+| 你提出的事 | 谁接手 | 带回什么 |
+| --- | --- | --- |
+| “要不要继续修现有方案？” | 你和总控 | 比较替代路线，明确什么证据会改变选择 |
+| “把这版规则发布到两个仓库” | 临时 Agent | 分别核对发布范围、版本号和遗漏项 |
+| “持续跟进求解器开发” | 长期专业对话 | 保留实验和实现上下文，汇报关键进展与阻碍 |
+| “这几个解释互相矛盾，开 Swarm 查” | 当前或获授权的专业对话 | 并行查证、保留异议，按原目标验证结果 |
+
+总控可以自己做短小核查。专业对话也能在你明确要求后启动 Swarm。**你决定是否改目标、扩大投入或改变已定路线。** 临时派工不等于启用蜂群。
+
+### 总控什么时候会质疑方向
+
+拿到了过去看不到的数据、局部指标反复改善但整体效果没变，或者你再次追问根因时，总控会回到原目标，问一句 **“如果手里没有这套旧实现，今天我们会怎么做？”** 它会把不同路线的成本、证据和取舍告诉你。
+
+<details>
+<summary>选了 B，为什么还要追问？展开看 60 分规则</summary>
+
+总控只在准备投入一个方向时检查你对这次选择的理解。它先看你已经说过的话，每次只追问一个会影响决定的问题。日常执行和普通咨询不用考试。
+
+> **你**　接口变慢了。帮我选条路线，然后开 Swarm，只读，最多三轮。
+
+> **总控**　A 先查缓存命中率。B 先对齐客户端与服务端的计时记录。你想先查哪条？
+
+> **你**　B。
+
+> **总控**　两边的起点如果不同，直接相减会让我们误判什么？
+
+> **你**　服务端可能从出队才开始计时。把差值都算成网络延迟，就会漏掉排队。先核对同一批请求。
+
+> **总控**　60/100，通过。
+
+这时总控直接按原要求启动只读调查。
+
+选字母只确定方向。总控根据你对目标、机制、证据、成本和转向条件的理解计分，每项 20 分。不足 60 分就讨论缺口，达到 60 分立即停考，继续已授权的任务。已要求 Swarm 时不用再发一次命令。分数衡量你对取舍的理解，方案效果仍要验证。
+
+[评分细则](research-director/references/cognition.md) · [路线复查](research-director/references/decisions.md) · [如何选择执行者](research-director/references/delegation.md)
+
+</details>
+
+## Swarm 如何工作
+
+**总控看整个项目，独立主理人负责本次 Swarm 的取舍。** 发起 Swarm 的对话担任主代理，把你的原题和硬约束交给主理人。即使你给了一张任务表，团队也能先讨论哪一项最能改变结论，再分配工作。
+
+![主代理传达原题并落实派发，独立主理人裁定方向。成员查证、实施和互审，证据回到主理人手里，每轮复盘后决定继续或停止。](docs/swarm.svg)
+
+1. **先决定查什么。** 主理人独立判断，不抢实现任务，也不审核自己的工作。成员可以质疑任何人，包括主理人。能在授权内做的小验证，直接带结果回来。
+2. **能并行就分头做。** 主代理按依赖、可用席位和写入冲突派工。查证、实施、审核是职责，人数和分组随任务变。已批准的工程改动由非作者核对同一版本，再按验收目标检查整体效果。
+3. **让反证影响决定。** 主理人亲自读完相关建议和反证。采纳要说明理由，暂缓要写明何时重查，放弃要指出依据。互补建议可以一起做，竞争解释用相同标准比较。
+4. **每轮回到原目标。** 主理人决定继续、换人、重查旧问题或收束，也重新评估模型与推理强度。主代理汇报已证实的结果、仍未知的部分和停止原因。
+
+| 你怎么说 | 团队如何处理 |
+| --- | --- |
+| `轻量 Swarm` | 最多 1 轮 |
+| `Swarm` 或 `深度 Swarm` | 默认最多 10 轮，证据够了提前结束 |
+| `Swarm 3 轮` | 最多 3 轮，同一批并行工作和审核不重复计轮 |
+| `暂停 Swarm` | 停止新派发，交接在途任务，恢复时沿用剩余预算 |
+
+模型和推理强度按工作选。核对日志可以用轻量配置，多项证据冲突时可以提高强度。每轮都可以维持原配置。实际选择受客户端和你的指定限制。
+
+## 一次排查如何改变方向
+
+下面是仓库自带的虚构演示。你只授权查日志，最多 3 轮。
+
+![接口延迟排查。成员分别核对计时和重试，主理人根据新证据重开问题。](docs/workflow.svg)
+
+| 时点 | 团队发现了什么 | 决定如何变化 |
+| --- | --- | --- |
+| 第 1 轮 | A 发现两边计时起点不同。B 怀疑重试被重复统计。 | 先对齐时间窗口。若请求数仍不一致，再查重试。 |
+| 第 2 轮 | 同一批 100 个请求有 102 条服务记录。 | 重新打开 B 的建议，核对编号和时间，证实多出的两条是重试。 |
+| 提前结束 | 请求数对上了，仍缺逐条客户端耗时。 | 解释了报表差异，还不能断定 300 毫秒花在哪里。到此停下，不改缓存。 |
+
+## 群聊与任务池
+
+每条发言先用一句话说明发现和影响。消息下方的已读只表示看过。想知道建议有没有改变决策，去任务池看处理理由和重查条件。
 
 <p align="center">
-  <a href="docs/chat.png"><img src="docs/chat.png" width="560" alt="群聊示例。A 发现计时起点不同，主理人征求意见，B 指出重试可能导致重复计数。"></a>
+  <a href="docs/chat.png"><img src="docs/chat.png" width="560" alt="群聊中的主理人和成员讨论如何核对请求时间和重试记录"></a>
 </p>
 
 <details>
-<summary>查看任务池和成员分工</summary>
+<summary>查看任务池、审核记录和成员配置</summary>
 
 | 任务池 | 成员分工 |
 | --- | --- |
@@ -19,41 +103,41 @@
 
 </details>
 
-## 怎么用
+面板展示本机记录。调度由 Codex 完成，关闭网页不等于暂停任务。[群聊与隐私](references/chat.md) · [任务与审核](references/tasks.md) · [共享记录](references/coordination.md)
 
-在项目根目录安装，然后打开新的 Codex 会话。
+## 安装与试用
+
+在项目根目录运行下列命令。多人协作需要 Codex 支持子代理。没有独立席位时，主代理会说明限制。演示和本地面板需要 Node.js 18+。
 
 ```sh
 git clone https://github.com/AshenOneArt/research-swarm.git .agents/skills/research-swarm
 ```
 
-试着这样说，团队最多查三轮，查清楚就提前结束。
+**直接使用 Swarm**　打开新的 Codex 会话，发送下面这句。
 
 > $research-swarm 接口最近慢了 300 毫秒，帮我查查原因。只读日志，最多 3 轮。
 
-多人协作需要 Codex 支持子代理。想先体验群聊，用 Node.js 18+ 运行下面的命令，打开终端里的链接。演示使用虚构数据，不调用模型。
+**加上研发总控**　将仓库里的 [research-director](research-director/SKILL.md) 文件夹复制到项目的 `.agents/skills/research-director/`，与 `research-swarm` 并列。在新会话里指定总控。
+
+> $research-director 担任研发总控。接口变慢了，我想加缓存。先帮我判断方向，再用 Swarm 只读查日志，最多 3 轮。
+
+**只看演示**　运行下面的命令，打开终端里的本机链接。演示使用虚构数据，不调用模型。按 `Ctrl+C` 退出。
 
 ```sh
 node .agents/skills/research-swarm/examples/demo.cjs
 ```
 
-[更多例子](references/usage.md) · [协作规则](SKILL.md) · [任务分配](references/tasks.md) · [群聊与隐私](references/chat.md)
-
-## 可选的研发总控
-
-想先判断方向值不值得投入，可以把仓库里的 [research-director](research-director/SKILL.md) 文件夹复制到项目的 `.agents/skills/research-director/`，与 `research-swarm` 并列。在新会话中试试这个例子。
-
-> $research-director 担任研发总控。接口变慢了，我想加缓存。帮我判断这个方向，再用 Swarm 只读查日志，最多 3 轮。
-
-总控可以列出方案。选定后，它会结合你已经说过的话，追问最影响决定的问题。只选字母不加分。理解达到 60/100 就停止追问，直接执行你已授权的任务。
+[更多用法](references/usage.md) · [Swarm 完整规则](SKILL.md) · [总控完整规则](research-director/SKILL.md)
 
 <details>
 <summary>Quick start in English</summary>
 
-Run the clone command above in your project. Start a new Codex session and try this prompt.
+Clone the repository as shown above and start a new Codex session with subagent support.
 
 > $research-swarm Investigate why requests take 300 ms longer. Read existing logs only. Stop after three rounds at most. Reply in English.
 
-The demo command starts a local board with fictional data. It requires Node.js 18+ and makes no model calls. Open the printed URL. Press `Ctrl+C` to stop.
+An independent lead reviews the evidence and decides what to investigate next. The coordinating agent dispatches work and checks the results. For project-level direction, optionally copy `research-director/` next to `research-swarm/` under `.agents/skills/` and invoke `$research-director`.
+
+The Node.js demo starts a local board with fictional data and makes no model calls. Open the printed URL and press `Ctrl+C` to stop.
 
 </details>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 408" width="840" height="408" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Swarm 内部的分工和信息流</title>
+  <desc id="desc">主代理把用户原题和边界交给独立主理人，由主理人裁定分工。主代理实际派发并检查交付，成员共享证据和反例。主理人读原文，每轮复盘后决定下一步。</desc>
+  <style>
+    text{font:17px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#253e47}
+    .head{font-size:21px;font-weight:700}.small{font-size:16px}.green{fill:#07674d}.blue{fill:#275b96}
+    .wire{stroke:#627b88;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  </style>
+  <rect width="840" height="408" rx="18" fill="#f3f7f8"/>
+  <rect x="20" y="20" width="297" height="126" rx="14" fill="#e4edfb" stroke="#a7c2e6"/>
+  <rect x="523" y="20" width="297" height="126" rx="14" fill="#ddf3e9" stroke="#8fcdb3"/>
+  <text x="41" y="56" class="head blue">主代理</text>
+  <text x="41" y="91">保留对话，守住权限与预算</text>
+  <text x="41" y="119">派发任务，集成并核对交付</text>
+  <text x="545" y="56" class="head green">独立主理人</text>
+  <text x="545" y="91">决定先查什么、由谁来查</text>
+  <text x="545" y="119">读完相关异议，裁定下一步</text>
+  <g class="wire">
+    <path d="M331 63H509m-8-6 8 6-8 6"/>
+    <path d="M509 103H331m8-6-8 6 8 6" stroke="#118060"/>
+    <path d="M104 147v65m-6-7 6 7 6-7M232 214v-63m-6 7 6-7 6 7"/>
+    <path d="M668 214v-63m-6 7 6-7 6 7" stroke="#118060"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="420" y="50" class="small">原题、约束、证据</text>
+    <text x="420" y="130" class="small green">分工与取舍</text>
+    <rect x="52" y="165" width="104" height="29" fill="#f3f7f8"/>
+    <rect x="184" y="165" width="96" height="29" fill="#f3f7f8"/>
+    <rect x="558" y="165" width="220" height="29" fill="#f3f7f8"/>
+    <text x="104" y="186" class="small">派工</text>
+    <text x="232" y="186" class="small">交付</text>
+    <text x="668" y="186" class="small green">证据、反例、未决问题</text>
+  </g>
+  <rect x="20" y="218" width="800" height="98" rx="13" fill="white" stroke="#cedce1"/>
+  <path d="M287 238V296M551 238V296" stroke="#d3dfe4"/>
+  <g text-anchor="middle">
+    <text x="153" y="257" class="head">查证</text>
+    <text x="153" y="288">先做小验证，带回证据</text>
+    <text x="419" y="257" class="head">实施</text>
+    <text x="419" y="288">按依赖分工，并行推进</text>
+    <text x="685" y="257" class="head">独立审核</text>
+    <text x="685" y="288">非作者核对同一版本</text>
+  </g>
+  <rect x="20" y="332" width="800" height="56" rx="12" fill="#193b39"/>
+  <text x="43" y="367" class="head" style="fill:#a7f1cf">每轮复盘</text>
+  <path d="M149 346V374" stroke="#70928d"/>
+  <text x="171" y="366" style="fill:white">离目标还差什么？</text>
+  <text x="799" y="367" text-anchor="end" style="fill:white;font-weight:600">继续查　·　调整分工　·　重开旧问题　·　收束</text>
+</svg>
