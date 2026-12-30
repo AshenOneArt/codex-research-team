@@ -8,7 +8,30 @@ A Codex skill for evidence-driven multi-agent research, implementation and indep
 
 Research Swarm 把这类判断交给独立主理人。成员可以先做小验证，再带着结果质疑原方案。主理人要读相关建议和反证，说明选择依据，必要时把已经搁置的问题重新打开。用户能从本机面板看到发生了什么。
 
-## 先看演示
+## 微信风格的协作面板
+
+主 Agent 的消息在左侧，主理人和其他成员的回复在右侧。第一行说结论，下面放依据和已读名单。下面的截图来自同一个虚构案例，点击图片可查看大图。
+
+<p align="center">
+  <a href="docs/chat.png"><img src="docs/chat.png" width="620" alt="群聊示例。主 Agent 提出延迟问题，A 发现计时起点不同，主理人征求质疑，B 引用消息指出重试可能导致重复计数。"></a>
+</p>
+
+<details>
+<summary><strong>展开查看任务池与成员页</strong> · 从一条质疑追到审核结果</summary>
+
+第二轮中，A 找到两条重复记录，B 独立核对了请求编号与时间线。任务池保留了审核依据，成员页列出分工、模型配置和最近发言。
+
+<table>
+  <tr><th>任务池 · 复盘与审核</th><th>成员 · 分工与配置</th></tr>
+  <tr>
+    <td valign="top" width="50%"><a href="docs/tasks.png"><img src="docs/tasks.png" alt="任务池示例，展示全局复盘、验收条件和同版本独立审核记录"></a></td>
+    <td valign="top" width="50%"><a href="docs/members.png"><img src="docs/members.png" alt="成员页示例，展示四名成员的分工、派发配置和最近发言"></a></td>
+  </tr>
+</table>
+
+</details>
+
+## 运行交互演示
 
 需要 Git 和 Node.js 18 或更新版本。核心脚本只用 Node 内置模块。
 
