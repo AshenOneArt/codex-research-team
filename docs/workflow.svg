@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="332" viewBox="0 0 840 332" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Research Swarm 如何调查接口延迟</title>
+  <desc id="desc">你提出问题，A 核对计时起点，B 检查重试记录。主理人每轮复盘，有新线索就继续查，收尾时把已证实和未知的部分分别告诉你。</desc>
+  <style>
+    text {font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#192c38}
+    .heading {font-size:19px;font-weight:650}
+    .green {fill:#0c6b50}
+    .small {font-size:16px}
+    .line {fill:none;stroke:#70818d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .again {stroke:#168064}
+    .paper {fill:#fff;stroke:#d0dce2}
+  </style>
+  <rect width="840" height="332" rx="18" fill="#f5f8fa"/>
+  <g class="line">
+    <path d="M232 103H248Q259 103 259 92V68Q259 56 271 56H283M259 86V138Q259 150 271 150H283"/>
+    <path d="M276 50L283 56 276 62M276 144L283 150 276 156"/>
+    <path d="M536 56H550Q562 56 562 68V138Q562 150 550 150H536M562 103H586M579 97L586 103 579 109"/>
+    <path d="M760 150V247M754 240L760 247 766 240"/>
+    <path class="again" stroke-dasharray="5 6" d="M646 152V205Q646 217 634 217H271Q259 217 259 205V156"/>
+    <path class="again" d="M253 163L259 156 265 163"/>
+  </g>
+  <rect x="20" y="54" width="212" height="98" rx="13" class="paper"/>
+  <text x="126" y="94" text-anchor="middle" class="heading">你提出问题</text>
+  <text x="126" y="123" text-anchor="middle">为什么多等了 300 毫秒？</text>
+  <rect x="290" y="20" width="246" height="72" rx="13" class="paper"/>
+  <circle cx="321" cy="56" r="17" fill="#dcf3e9"/>
+  <text x="321" y="62" text-anchor="middle" class="heading green">A</text>
+  <text x="353" y="62">核对两边的计时起点</text>
+  <rect x="290" y="114" width="246" height="72" rx="13" class="paper"/>
+  <circle cx="321" cy="150" r="17" fill="#e1ecff"/>
+  <text x="321" y="156" text-anchor="middle" class="heading" style="fill:#275ca3">B</text>
+  <text x="353" y="156">查重试是否重复计数</text>
+  <rect x="593" y="54" width="227" height="98" rx="13" fill="#def4e9" stroke="#95d6bc"/>
+  <text x="706" y="94" text-anchor="middle" class="heading green">主理人每轮复盘</text>
+  <text x="706" y="123" text-anchor="middle">证据够吗？还有疑点吗？</text>
+  <rect x="345" y="201" width="215" height="31" fill="#f5f8fa"/>
+  <text x="452" y="223" text-anchor="middle" class="green small">有新线索，调整分工继续查</text>
+  <rect x="20" y="254" width="800" height="58" rx="13" fill="#193b39"/>
+  <text x="45" y="290" class="heading" style="fill:#a7f1cf">本次结论</text>
+  <path d="M149 270V296" stroke="#70928d"/>
+  <text x="171" y="290" style="fill:white">重试让报表多算了两次请求。多等的 300 毫秒花在哪，还缺证据。</text>
+</svg>
