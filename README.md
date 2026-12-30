@@ -1,20 +1,21 @@
-# Research Swarm
+# Research Team for Codex
 
-**你定目标，研发总控帮你质疑方向，Swarm 用证据决定下一步。**
+**一支能和你长期跟进一个研究方向的 Codex 团队。**
 
-这是两套可以配合使用的 Codex 技能。**Research Director** 帮你判断一个方向值不值得投入。**Research Swarm** 让多个 Agent 分头查证、互相质疑，在你授权后实现并复核方案。
+你决定要解决什么问题。**研发总控** 和你质疑假设、比较路线，**专业对话** 持续积累实验和实现细节。需要多人交叉验证时，你可以启动 **Swarm**。每次研究结束，团队把证据、分歧和下一步选择带回主对话。
 
-比如，用户多等了 300 毫秒，你想加缓存。如果时间都花在排队上，查询再快，用户也感受不到。团队能不能在动手之前发现这一点？
+比如，用户多等了 300 毫秒，你想加缓存。第一次调查发现计时口径有问题。两周后，新的日志终于能分清排队和查询各用了多久。**团队怎么接着上次的发现往下做？什么时候该放弃加缓存？**
 
-[安装与试用](#安装与试用) · [谁负责什么](#谁负责什么) · [Swarm 如何工作](#swarm-如何工作) · [看分工示例](#一次排查如何改变方向) · [群聊与任务池](#群聊与任务池)
+[安装与试用](#安装与试用) · [谁负责什么](#谁负责什么) · [跨轮次接续](#一次调查结束后) · [Swarm 如何工作](#swarm-如何工作) · [分工示例](#一次排查如何改变方向) · [群聊与任务池](#群聊与任务池)
 
 ## 谁负责什么
 
 ![你决定目标和权限，可经研发总控选择临时 Agent、长期专业对话或 Swarm，也可直接启动 Swarm。](docs/architecture.svg)
 
-**只想让团队解决一个明确的问题？** 直接用 [Research Swarm](SKILL.md)。已有方案就按授权分工实现，尚有疑问就先找证据。可以只读调查，也可以做工程交付。
+仓库包含两个相互配合、也能单独使用的技能。
 
-**担心大家沿着错误方向越挖越深？** 让一个主对话担任 [Research Director · 研发总控](research-director/SKILL.md)。它保留目标、约束、关键反证和待决事项。命令、重试、调试细节留在执行端。
+- **[Research Director · 研发总控](research-director/SKILL.md)** 跟进整个方向。它保留目标、约束、关键反证和待决事项。命令、重试、调试细节留在执行端。
+- **[Research Swarm · 多人协作](SKILL.md)** 集中解决一个具体问题。已有方案就按授权分工实现，尚有疑问就先找证据。也可以跳过总控，直接启动 Swarm。
 
 | 你提出的事 | 谁接手 | 带回什么 |
 | --- | --- | --- |
@@ -53,6 +54,16 @@
 [评分细则](research-director/references/cognition.md) · [路线复查](research-director/references/decisions.md) · [如何选择执行者](research-director/references/delegation.md)
 
 </details>
+
+## 一次调查结束后
+
+一次 Swarm 可以结束，研究方向仍能继续。总控把关键决定、依据和**什么情况下需要重查**记进项目的[研发档案](research-director/references/memory.md)。例如，第一次只查清了请求数为什么对不上，团队就把“拿到逐条耗时后再判断是否加缓存”留下来。
+
+换个会话，你可以这样接续。
+
+> $research-director 接任研发总控。现在能看到每条请求的排队和查询耗时了，帮我重新判断加缓存还值不值得做。
+
+总控读取之前的决定，用新证据复查。若额外等待主要来自排队，它会把排查排队原因与继续优化查询的代价放在一起比较，由你决定要不要转向。接续档案不会自动重启旧任务或沿用旧授权。
 
 ## Swarm 如何工作
 
@@ -110,16 +121,27 @@
 在项目根目录运行下列命令。多人协作需要 Codex 支持子代理。没有独立席位时，主代理会说明限制。演示和本地面板需要 Node.js 18+。
 
 ```sh
-git clone https://github.com/AshenOneArt/research-swarm.git .agents/skills/research-swarm
+git clone https://github.com/AshenOneArt/codex-research-team.git .agents/skills/research-swarm
 ```
 
-**直接使用 Swarm**　打开新的 Codex 会话，发送下面这句。
+**使用完整团队**　将仓库里的 [research-director](research-director/SKILL.md) 文件夹复制到项目的 `.agents/skills/research-director/`，与 `research-swarm` 并列。在新会话里指定总控。
+
+> $research-director 担任研发总控。接口变慢了，我想加缓存。先帮我判断方向，再用 Swarm 只读查日志，最多 3 轮。
+
+**只用 Swarm**　跳过复制步骤，在新的 Codex 会话里直接发任务。
 
 > $research-swarm 接口最近慢了 300 毫秒，帮我查查原因。只读日志，最多 3 轮。
 
-**加上研发总控**　将仓库里的 [research-director](research-director/SKILL.md) 文件夹复制到项目的 `.agents/skills/research-director/`，与 `research-swarm` 并列。在新会话里指定总控。
+<details>
+<summary>已安装旧版 research-swarm？</summary>
 
-> $research-director 担任研发总控。接口变慢了，我想加缓存。先帮我判断方向，再用 Swarm 只读查日志，最多 3 轮。
+仓库已更名。两个技能的命令和目录名都保留不变。如果你按旧版说明克隆过仓库，在项目根目录更新远端地址即可。
+
+```sh
+git -C .agents/skills/research-swarm remote set-url origin https://github.com/AshenOneArt/codex-research-team.git
+```
+
+</details>
 
 **只看演示**　运行下面的命令，打开终端里的本机链接。演示使用虚构数据，不调用模型。按 `Ctrl+C` 退出。
 
@@ -131,6 +153,8 @@ node .agents/skills/research-swarm/examples/demo.cjs
 
 <details>
 <summary>Quick start in English</summary>
+
+Research Team for Codex combines two skills. Research Director tracks a research direction across sessions, revisits assumptions and coordinates specialist work. Research Swarm brings agents together to investigate or implement a specific task.
 
 Clone the repository as shown above and start a new Codex session with subagent support.
 
