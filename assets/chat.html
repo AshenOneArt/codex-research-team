@@ -1,0 +1,242 @@
+<section id="swarm-room" lang="zh-CN" aria-label="Swarm 群聊">
+  <header class="room-head">
+    <span class="room-example" hidden>示例</span>
+    <h2></h2>
+    <button type="button" class="room-info" aria-controls="swarm-people" aria-label="查看群成员" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+    </button>
+  </header>
+  <div id="swarm-people" hidden></div>
+  <div class="room-flow" role="list" aria-label="讨论记录"></div>
+  <svg width="0" height="0" class="room-art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sw-ocean" x2="0" y2="1"><stop stop-color="#86d6f8"/><stop offset="1" stop-color="#287bb8"/></linearGradient>
+      <linearGradient id="sw-sky" x2="0" y2="1"><stop stop-color="#f5ac63"/><stop offset="1" stop-color="#ffe9b2"/></linearGradient>
+      <symbol id="sw-face0" viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="url(#sw-ocean)"/>
+        <path d="M0 14Q24 2 55 9L14 42H0M27 43L59 14L45 42" fill="#d3f5ff" opacity=".28"/>
+        <path d="M0 48Q15 40 34 48T64 45V64H0" fill="#155897"/>
+        <path d="M47 32Q52 24 50 18Q57 19 57 25Q61 20 64 22Q64 31 54 32Q49 54 23 53C7 53 1 38 10 28Q19 19 33 28Q42 34 47 32Z" fill="#193861"/>
+        <path d="M7 40Q23 49 47 40Q40 54 22 53Q11 51 7 40" fill="#f4fbff"/>
+        <path d="M37 39Q27 45 34 53Q44 48 45 39" fill="#234c78"/>
+        <circle cx="16" cy="35" r="2" fill="#fff"/><circle cx="15.5" cy="35.5" r="1.2" fill="#162c48"/>
+        <path d="M23 21Q24 14 18 13M24 20Q28 12 32 15" fill="none" stroke="#f5fcff" stroke-width="2.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="sw-face1" viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="url(#sw-sky)"/><circle cx="43" cy="22" r="12" fill="#fff7d1"/>
+        <path d="M0 37L11 26L26 34L33 25L45 33L58 21L64 26V64H0" fill="#ca8162"/>
+        <path d="M0 25L11 30L21 22L42 44L64 31V64H0" fill="#6b5664"/>
+        <path d="M0 39Q15 32 34 47L64 38V64H0" fill="#314355"/>
+        <path d="M64 46L30 53L19 58L0 56V64H64Z" fill="#182d3b"/>
+        <path d="M9 14l3 2 4-3M19 10l3 2 4-3" stroke="#874525" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="sw-face2" viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="#c9e8d9"/><circle cx="18" cy="19" r="10" fill="#f7ffe0"/>
+        <path d="M0 30Q18 23 32 35T64 31V64H0" fill="#6fb7a3"/>
+        <path d="M0 33Q19 36 23 44L64 39V64H0" fill="#337c72"/>
+        <path d="M4 34L11 12L19 34H15L21 46H0L6 34M16 41L23 24L29 42H26L30 51H13L19 41M41 35L53 5L63 35H58L64 49H42L46 35" fill="#194f4d"/>
+        <path d="M31 43Q45 41 51 38L64 42V64H0V45Q20 54 31 43" fill="#173f42"/>
+        <path d="M31 43L41 46L29 50L45 55L32 64H12L32 56L23 50L36 46" fill="#9be2d3"/>
+      </symbol>
+      <symbol id="sw-face3" viewBox="0 0 64 64">
+        <rect width="64" height="64" fill="#c6b9f1"/><circle cx="31" cy="41" r="26" fill="#a59bda"/>
+        <path d="M7 42L8 10Q10 7 24 20Q31 18 39 20Q54 7 55 11L57 39Q62 59 35 64H24Q4 58 7 42" fill="#fff6dd"/>
+        <path d="M8 12L10 38L22 25L24 20L10 9M39 20L47 30L55 34L55 11L52 10" fill="#935641"/>
+        <path d="M21 43Q21 30 32 29Q45 30 44 42L37 53H26Z" fill="#f0dbbd"/>
+        <g fill="#373137"><ellipse cx="21" cy="38" rx="2.3" ry="3.3"/><ellipse cx="44" cy="38" rx="2.3" ry="3.3"/><path d="M28 43H36L32 47Z"/></g>
+        <path d="M26 48Q29 51 32 47Q35 51 38 48M8 43L17 45M48 45L57 43" stroke="#69423c" fill="none" stroke-linecap="round" stroke-width="1.4"/>
+      </symbol>
+    </defs>
+  </svg>
+  <script type="application/json" id="swarm-chat-data">__SWARM_DATA__</script>
+</section>
+<style>
+  #swarm-room{
+    --base:light-dark(#ededed,#141414);--top:light-dark(#f5f5f5,#1f1f1f);
+    --ink:light-dark(#181818,#ededed);--quiet:light-dark(#636363,#ababab);
+    --line:light-dark(#dedede,#353535);--left:light-dark(#fff,#2c2c2c);
+    --right:light-dark(#95ec69,#57bc55);--onright:light-dark(#102108,#071d0a);
+    --warn:light-dark(#98521a,#eab679);
+    --ref:light-dark(#e0e0e0,#303030);--hi:light-dark(#299758,#91d681);
+    --av:39px;--text:15px;--gap:17px;
+    color:var(--ink);background:var(--base);font:400 var(--text)/1.54 "PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    border-radius:13px;overflow:hidden;container-type:inline-size;text-align:left;isolation:isolate;
+  }
+  #swarm-room *{box-sizing:border-box}
+  #swarm-room [hidden]{display:none!important}
+  #swarm-room .room-art{position:absolute;overflow:hidden;pointer-events:none}
+  #swarm-room button{font:inherit;color:inherit;background:none;padding:0;border:0;text-align:inherit;max-width:100%}
+  #swarm-room button:hover{filter:brightness(.92)}
+  #swarm-room .room-head{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;min-height:49px;padding:2px 8px;background:var(--top);border-bottom:1px solid var(--line)}
+  #swarm-room h2{grid-column:2;grid-row:1;font:600 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);text-align:center;margin:0;overflow-wrap:anywhere}
+  #swarm-room .room-example{grid-column:1;grid-row:1;font-size:12px;color:var(--quiet);justify-self:center}
+  #swarm-room .room-info{grid-column:3;grid-row:1;justify-self:end;width:44px;height:44px;display:grid;place-items:center}
+  #swarm-room .room-info svg{width:22px;fill:currentColor}
+  #swarm-room #swarm-people{display:flex;align-items:flex-start;flex-wrap:wrap;justify-content:center;gap:12px;background:var(--left);padding:16px 8px;border-bottom:1px solid var(--line)}
+  #swarm-room .person{font-size:12px;display:grid;justify-items:center;gap:3px;max-width:112px;overflow-wrap:anywhere;text-align:center}
+  #swarm-room .person small{font-size:12px;color:var(--quiet)}
+  #swarm-room .room-flow{padding:14px 19px 18px;display:flex;flex-direction:column;gap:var(--gap)}
+  #swarm-room .event{color:var(--quiet);text-align:center;font-size:12px;overflow-wrap:anywhere;line-height:1.5}
+  #swarm-room .msg{display:flex;align-items:flex-start;gap:12px;--bubble:var(--left);--words:var(--ink);--align:flex-start}
+  #swarm-room .msg.peer{flex-direction:row-reverse;--bubble:var(--right);--words:var(--onright);--align:flex-end}
+  #swarm-room .face{display:block;width:var(--av);height:var(--av);border-radius:7px;flex:none}
+  #swarm-room .face.initials{display:grid;place-items:center;background:light-dark(#dedcf9,#433b66);color:light-dark(#453e76,#f4eeff);font-size:12px;font-weight:600}
+  #swarm-room .thread{max-width:min(78%,470px);min-width:0;display:flex;flex-direction:column;align-items:var(--align);gap:4px;overflow-wrap:anywhere}
+  #swarm-room .author{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:var(--align);column-gap:8px;line-height:1.4;font-size:12px;color:var(--quiet)}
+  #swarm-room .peer .author{flex-direction:row-reverse;justify-content:flex-start}
+  #swarm-room .author strong{font-size:13px;font-weight:600;color:light-dark(#45494d,#d2d2d2)}
+  #swarm-room .dispatch{font-size:11.5px;font-weight:500;line-height:1.55;color:light-dark(#196451,#90d8c4);background:light-dark(#dfebe6,#1c3831);border-radius:4px;padding:0 5px;max-width:100%}
+  #swarm-room .num{font-size:11px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  #swarm-room .speech{max-width:100%;position:relative;border-radius:6px;color:var(--words);background:var(--bubble);padding:9px 13px;line-height:1.56;white-space:pre-wrap;word-break:normal}
+  #swarm-room .speech-lead{display:block;font-weight:650}
+  #swarm-room .speech-info{display:block;border-top:1px solid var(--line);padding-top:7px;margin-top:7px;font-size:.92em;opacity:.88}
+  #swarm-room .speech:before{content:"";position:absolute;top:13px;left:-5px;width:11px;height:11px;transform:rotate(45deg);border-radius:2px;background:var(--bubble)}
+  #swarm-room .peer .speech:before{left:auto;right:-5px}
+  #swarm-room .quoted{background:var(--ref);color:var(--quiet);font-size:12px;line-height:1.4;padding:6px 9px;border-radius:5px;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  #swarm-room .quoted b{font-weight:500;color:var(--ink)}
+  #swarm-room .receipt{font-size:12px;color:var(--quiet);line-height:1.55;overflow-wrap:anywhere}
+  #swarm-room .peer .receipt{text-align:right}
+  #swarm-room .selected .speech{outline:2px solid var(--hi);outline-offset:2px}
+  @container (max-width:470px){
+    #swarm-room .room-flow{padding:12px;--av:33px;gap:14px}
+    #swarm-room .msg{gap:10px}
+    #swarm-room .thread{max-width:calc(100% - 60px)}
+    #swarm-room .speech{padding:8px 11px}
+    #swarm-room .author{column-gap:5px}
+    #swarm-room h2{font-size:15px}
+  }
+  @media (pointer:coarse){
+    #swarm-room button.quoted{min-height:44px}
+  }
+</style>
+<script>
+(()=>{
+  const root=document.getElementById("swarm-room");
+  const data=JSON.parse(root.querySelector("#swarm-chat-data").textContent);
+  const host=root.querySelector(".room-flow");
+  const people=root.querySelector("#swarm-people");
+  const info=root.querySelector(".room-info");
+  const rows=new Map();
+  const ids=["主","A","B","C"];
+  const name=id=>id==="主"?"主 Agent":id;
+  const create=(parent,tag,css,text)=>{
+    const node=document.createElement(tag);
+    if(css)node.className=css;
+    if(text!=null)node.textContent=text;
+    parent.append(node);
+    return node;
+  };
+  function avatar(parent,id){
+    if(!ids.includes(id)){
+      create(parent,"span","face initials",Array.from(id).slice(0,2).join("")).setAttribute("aria-hidden","true");
+      return;
+    }
+    const ns="http://www.w3.org/2000/svg";
+    const svg=document.createElementNS(ns,"svg");
+    const use=document.createElementNS(ns,"use");
+    const n=ids.indexOf(id);
+    use.setAttribute("href","#sw-face"+n);
+    svg.setAttribute("viewBox","0 0 64 64");
+    svg.setAttribute("class","face");
+    svg.setAttribute("aria-hidden","true");
+    svg.append(use);
+    parent.append(svg);
+  }
+  let active="",focusTimer;
+  function show(key,remember){
+    active=key==="members"?key:"";
+    people.hidden=active!=="members";
+    info.setAttribute("aria-expanded",String(!people.hidden));
+    if(remember&&window.openai?.setWidgetState){
+      window.openai.setWidgetState({modelContent:null,privateContent:{expanded:active}}).catch(()=>{});
+    }
+  }
+  function highlight(id){
+    const row=rows.get(id);
+    if(!row)return;
+    clearTimeout(focusTimer);
+    rows.forEach(node=>node.classList.remove("selected"));
+    row.scrollIntoView({block:"nearest",behavior:"instant"});
+    row.classList.add("selected");
+    focusTimer=setTimeout(()=>row.classList.remove("selected"),1700);
+  }
+  info.onclick=()=>show(people.hidden?"members":"",true);
+  function draw(data){
+  const messages=new Map(data.messages.map(m=>[m.id,m]));
+  host.replaceChildren();
+  people.replaceChildren();
+  rows.clear();
+  root.querySelector("h2").textContent=data.title+(data.members.length?" ("+data.members.length+")":"");
+  if(!data.live)root.querySelector(".room-example").hidden=!data.demo;
+  for(const id of data.members){
+    const tile=create(people,"div","person");
+    avatar(tile,id);
+    create(tile,"span","",name(id));
+    const latest=data.messages.findLast(m=>m.from===id);
+    create(tile,"small","",latest?.role||"研究组");
+    if(latest?.dispatch)create(tile,"small","dispatch",latest.dispatch.label);
+  }
+  let last="";
+  for(const m of data.messages){
+    const stage=[m.round?"第 "+m.round+" 轮":"",m.stage,data.live?"":m.time].filter(Boolean).join("  ·  ");
+    if(stage&&stage!==last)create(host,"div","event",stage).setAttribute("role","presentation");
+    last=stage;
+    const row=create(host,"div",m.from==="主"?"msg":"msg peer");
+    row.dataset.id=m.id;
+    rows.set(m.id,row);
+    row.setAttribute("role","listitem");
+    avatar(row,m.from);
+    const thread=create(row,"div","thread");
+    const author=create(thread,"div","author");
+    create(author,"strong","",name(m.from)+" · "+m.role);
+    if(m.dispatch){
+      const badge=create(author,"span","dispatch",m.dispatch.label);
+      badge.title=(m.from==="主"?"主代理配置":"派发配置")+" · "+m.dispatch.model+" · "+m.dispatch.effort;
+    }
+    create(author,"span","num","#"+m.id+(data.live&&m.time?"　"+m.time:""));
+    const bubble=create(thread,"div","speech");
+    const [lead,...lines]=m.text.split(/\r?\n/);
+    const evidence=lines.join("\n").trim();
+    if(lead.trim() && evidence){
+      create(bubble,"strong","speech-lead",lead);
+      create(bubble,"span","speech-info",evidence);
+    }else bubble.textContent=m.text;
+    if(m.reply){
+      const origin=messages.get(m.reply);
+      const quote=create(thread,origin?"button":"span","quoted");
+      create(quote,"b","","↩ "+(origin?name(origin.from)+" ":"")+"#"+m.reply);
+      if(origin){
+        quote.type="button";
+        quote.append("　"+origin.text.split(/\r?\n/,1)[0]);
+        quote.setAttribute("aria-label","定位原消息 #"+m.reply+" "+origin.text);
+        quote.setAttribute("data-tooltip",origin.text);
+        quote.onclick=()=>highlight(m.reply);
+      }
+    }
+    const known=new Set(m.known||[]);
+    const readers=[...new Set([...data.members,...known])].filter(id=>id!==m.from&&known.has(id));
+    if(readers.length)create(thread,"div","receipt",readers.map(name).join("、")+" 已读");
+  }
+  if(data.isolated?.length)create(root,"div","event","隔离中 · "+data.isolated.join("、")).style.paddingBottom="12px";
+  }
+  draw(data);
+  if(data.live)root.addEventListener("swarm-update",e=>{draw(e.detail);show(active,false)});
+  show(window.openai?.widgetState?.privateContent?.expanded,false);
+  window.addEventListener("openai:set_globals",e=>{
+    const g=e.detail?.globals;
+    if(g&&"widgetState" in g)show(g.widgetState?.privateContent?.expanded,false);
+  });
+  if(globalThis.Tweak){
+    const options={size:15,gap:17,avatar:39};
+    const apply=()=>{
+      root.style.setProperty("--text",options.size+"px");
+      root.style.setProperty("--gap",options.gap+"px");
+      root.style.setProperty("--av",options.avatar+"px");
+    };
+    const tweak=new Tweak({container:root,onChange:apply});
+    tweak.addSlider(options,"size",{min:13,max:19,step:1,unit:"px",label:"气泡字号"});
+    tweak.addSlider(options,"gap",{min:10,max:25,step:1,unit:"px",label:"消息间隔"});
+    tweak.addSlider(options,"avatar",{min:32,max:46,step:1,unit:"px",label:"头像大小"});
+  }
+})();
+</script>

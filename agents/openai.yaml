@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Swarm · 科研与工程协作"
+  short_description: "主理人每轮复盘重估模型和推理强度，按证据决定分工与验证"
+  default_prompt: "用 $research-swarm 处理当前任务。独立主理人每轮复盘都按后续任务重新判断模型和推理强度，简述维持或调整的理由，不强制降档。按证据决定是否重查或并行验证，重要补证及时复核，成员自主选择最小验证，发言先用一句人话概括。"

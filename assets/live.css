@@ -1,0 +1,73 @@
+html{color-scheme:light dark}
+body{margin:0;background:light-dark(#ededed,#141414)}
+#swarm-room.live{height:100vh;height:100dvh;border-radius:0;display:flex;flex-direction:column;--text:15px;--gap:20px;--av:36px}
+#swarm-room.live .room-head{grid-template-columns:74px minmax(0,1fr) 74px;min-height:54px;border:0;flex:none}
+#swarm-room.live .room-example{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--quiet)}
+#swarm-room.live .room-example:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn)}
+#swarm-room.live .room-example.online:before{background:light-dark(#07b95a,#4cda82)}
+#swarm-room.live button{cursor:pointer}
+#swarm-room.live #swarm-people{max-height:38vh;overflow:auto;flex:none}
+#swarm-room.live .handoff{width:100%;font-size:12px;text-align:center;color:var(--quiet);overflow-wrap:anywhere}
+#swarm-room.live .room-toolbar{display:flex;align-items:center;gap:3px;flex:none;border-block:1px solid var(--line);background:var(--top);padding:0 12px;font-size:12px;color:var(--quiet)}
+#swarm-room.live .summary{margin-right:auto;padding:5px 0}
+#swarm-room.live .jump{padding:9px 10px;color:var(--ink)}
+#swarm-room.live .jump:disabled{opacity:.45;cursor:default}
+#swarm-room.live .waiting{flex:none;background:var(--left);color:var(--warn);font-size:12px;text-align:center;padding:8px;overflow-wrap:anywhere}
+#swarm-room.live .room-flow{overflow-y:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;scrollbar-color:light-dark(#bbb,#555) transparent;overflow-anchor:none;padding-bottom:28px}
+#swarm-room.live .empty-room{color:var(--quiet);font-size:14px;text-align:center;margin:auto}
+#swarm-room.live .event{margin:7px 0 0}
+#swarm-room.live .speech{overflow-wrap:anywhere}
+#swarm-room.live .quoted{flex-shrink:0}
+#swarm-room.live .unread{position:absolute;bottom:16px;right:14px;background:var(--left);color:light-dark(#067a3c,#72da8b);font-size:13px;border-radius:18px;padding:9px 14px;box-shadow:0 2px 12px #0002}
+#swarm-room.live .num{letter-spacing:0}
+#swarm-room.live .msg{scroll-margin-block:16px}
+#swarm-room.live{--accent:light-dark(#05753d,#60d992)}
+#swarm-room.live .chat-pane{display:flex;flex:1;min-height:0;flex-direction:column}
+#swarm-room.live .panel-tabs{display:flex;flex:none;background:var(--top);justify-content:space-around;padding-inline:6px}
+#swarm-room.live .panel-tab{position:relative;flex:1;line-height:42px;text-align:center;font-size:14px;color:var(--quiet)}
+#swarm-room.live .panel-tab[aria-selected=true]{color:var(--accent);font-weight:600}
+#swarm-room.live .panel-tab[aria-selected=true]:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:40px;height:3px;background:currentColor;border-radius:3px 3px 0 0}
+#swarm-room.live .work-pane{flex:1;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin;padding:12px max(12px,calc((100% - 720px)/2)) 32px;border-top:1px solid var(--line);font-size:14px}
+#swarm-room.live .work-caption{font-size:12px;color:var(--quiet);font-weight:400}
+#swarm-room.live .work-pane>.work-caption{display:block;margin:5px 3px 10px}
+#swarm-room.live .work-pane>.work-card+.work-caption{margin-top:19px}
+#swarm-room.live .work-card,#swarm-room.live .work-report{display:block;width:100%;padding:14px;background:var(--left);border-radius:10px;margin-bottom:10px;font-size:14px}
+#swarm-room.live .work-empty{padding:23px 4px 20px;text-align:center;color:var(--quiet)}
+#swarm-room.live .work-card:is(details){padding:0;scroll-margin:12px}
+#swarm-room.live .work-title,#swarm-room.live .member-name{display:flex;align-items:center;gap:10px}
+#swarm-room.live .work-title{list-style:none;cursor:pointer;padding:13px}
+#swarm-room.live .work-title::-webkit-details-marker{display:none}
+#swarm-room.live .work-title:after{content:"";width:6px;height:6px;flex:none;border:solid var(--quiet);border-width:0 1.4px 1.4px 0;transform:rotate(45deg);margin:-4px 2px 0 0}
+#swarm-room.live details[open]>.work-title:after{transform:rotate(225deg);margin-top:4px}
+#swarm-room.live .advice-archive>summary{cursor:pointer;padding:6px 3px 12px}
+#swarm-room.live .work-name{flex:1;min-width:0}
+#swarm-room.live .work-name strong{display:block;margin-top:3px}
+#swarm-room.live .advice-reason{display:block;margin-top:6px;font-size:13px;color:var(--quiet);white-space:pre-wrap}
+#swarm-room.live .advice .work-report{padding:7px 0;margin:0}
+#swarm-room.live .work-state{margin-left:auto;white-space:nowrap;font-size:12px;background:var(--top);color:var(--quiet);padding:3px 8px;border-radius:5px}
+#swarm-room.live .work-state.active{color:var(--accent);background:light-dark(#ebf9f0,#1c412e)}
+#swarm-room.live .work-pane .alarm{color:var(--warn)}
+#swarm-room.live .work-state.alarm{background:light-dark(#fff2e3,#4b3421)}
+#swarm-room.live .work-info{border-top:1px solid var(--line);margin:0 13px;padding:4px 0 10px}
+#swarm-room.live .work-line{display:grid;grid-template-columns:minmax(68px,22%) minmax(0,1fr);gap:9px;margin:8px 0;font-size:13px;white-space:pre-wrap}
+#swarm-room.live .log-title{padding-top:10px;border-top:1px solid var(--line)}
+#swarm-room.live .task-link{display:block;color:var(--accent);font-size:14px;margin:10px 0}
+#swarm-room.live .member-name strong{font-size:15px}
+#swarm-room.live .seat>.work-caption{margin-top:8px}
+#swarm-room.live .work-report.brief{padding:10px 0 0;border-radius:0;border-top:1px solid var(--line);margin:11px 0 0}
+#swarm-room.live .report-text{display:block;margin-top:4px;white-space:pre-wrap;font-size:14px}
+#swarm-room.live .brief .report-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#swarm-room.live .work-report:hover .work-caption{color:var(--accent)}
+#swarm-room.live .work-report.recap{text-align:left;border-inline-start:3px solid var(--accent)}
+#swarm-room.live .recap .work-caption{color:var(--accent)}
+#swarm-room.live .recap .report-text{line-height:1.6}
+#swarm-room.live .recap .report-text::first-line{font-weight:600}
+#swarm-room.live .handover{color:var(--quiet);font-size:13px}
+@media (pointer:coarse){#swarm-room.live .jump{min-height:44px}}
+@media (max-width:380px){
+  #swarm-room.live .room-head{grid-template-columns:62px minmax(0,1fr) 62px;padding:0 5px}
+  #swarm-room.live .room-flow{padding-inline:9px}
+  #swarm-room.live .room-toolbar{padding:0 8px}
+  #swarm-room.live .thread{max-width:calc(100% - 46px)}
+  #swarm-room.live .author strong{font-size:12px}
+}
