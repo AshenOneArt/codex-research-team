@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 412" width="840" height="412" role="img" aria-labelledby="title desc" lang="zh-CN">
   <title id="title">从一个问题到三种工作方式</title>
-  <desc id="desc">你决定目标和边界。可选的研发总控帮你质疑方向，按任务选择临时 Agent、长期专业对话或经你明确要求的 Swarm。你也可以直接使用 Swarm。</desc>
+  <desc id="desc">你决定目标和边界。可选的研发总控帮你质疑方向，按上下文复用独立对话，按你的明确要求启动 Swarm。你也可以直接使用 Swarm。</desc>
   <style>
     text{font:17px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#263e46}
     .head{font-size:21px;font-weight:700}.small{font-size:16px}.green{fill:#09644c}.muted{fill:#516573}
@@ -38,10 +38,10 @@
   <g class="icon" stroke="#097b59">
     <path d="M608 297l-8 12h16z"/><circle cx="608" cy="294" r="4" fill="white"/><circle cx="599" cy="310" r="4" fill="white"/><circle cx="617" cy="310" r="4" fill="white"/>
   </g>
-  <text x="77" y="310" class="head">临时 Agent</text>
+  <text x="77" y="310" class="head">发布对话</text>
   <text x="342" y="310" class="head">长期专业对话</text>
   <text x="633" y="310" class="head green">Swarm</text>
-  <text x="40" y="345">做完一件事，交回凭据</text>
+  <text x="40" y="345">沿用仓库记录，核对范围</text>
   <text x="40" y="372" class="muted small">例如核对发布文件和版本</text>
   <text x="303" y="345">保留专业细节，持续迭代</text>
   <text x="303" y="372" class="muted small">例如跟进一个求解器的开发</text>
